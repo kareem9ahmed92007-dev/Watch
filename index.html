@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>غرفة المشاهدة</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="home" class="wrap">
+  <h1>🎬 غرفة المشاهدة</h1>
+  <div class="card">
+    <label for="name">اسمك</label>
+    <input id="name" maxlength="20" placeholder="مثال: أحمد">
+  </div>
+  <div class="card">
+    <h2>إنشاء غرفة</h2>
+    <label for="max">أقصى عدد أشخاص</label>
+    <select id="max">
+      <option value="2">2</option><option value="4">4</option>
+      <option value="6" selected>6</option><option value="10">10</option>
+      <option value="20">20</option><option value="50">50</option>
+    </select>
+    <div style="height:12px"></div>
+    <button id="create" style="width:100%">إنشاء غرفة</button>
+  </div>
+  <div class="card">
+    <h2>انضمام لغرفة</h2>
+    <label for="code">كود الغرفة</label>
+    <input id="code" maxlength="10" placeholder="ABC123" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:3px">
+    <div style="height:12px"></div>
+    <button id="join" style="width:100%">انضمام</button>
+  </div>
+  <div id="err" class="err"></div>
+</div>
+
+<div id="room" class="hidden">
+  <div class="top">
+    <div>الكود: <span id="rcode" class="code"></span></div>
+    <div class="row">
+      <button id="invite" class="ghost">نسخ الدعوة</button>
+      <button id="ucount" class="ghost">👥</button>
+      <button id="leave" class="ghost">خروج</button>
+    </div>
+  </div>
+  <ul id="ulist" class="hidden"></ul>
+
+  <div id="stage">
+    <div id="mount"></div>
+    <div id="shield" class="hidden"></div>
+    <div id="overlay">
+      <div id="msgs"></div>
+      <form id="chatForm" autocomplete="off">
+        <input id="chatText" maxlength="300" placeholder="اكتب رسالة">
+        <button type="submit">إرسال</button>
+      </form>
+      <div id="bar">
+        <button id="pp" aria-label="تشغيل / إيقاف">▶</button>
+        <input id="seek" type="range" min="0" max="1000" value="0">
+        <span id="tm">0:00</span>
+        <input id="vol" type="range" min="0" max="100" value="100" aria-label="الصوت">
+        <select id="quality" class="hidden" aria-label="الجودة"></select>
+        <button id="sync" title="مزامنة">🔄</button>
+        <button id="zoom" title="تكبير / تصغير">⤢</button>
+        <button id="chatBtn" title="الشات">💬</button>
+        <button id="fs" title="ملء الشاشة">⛶</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="row">
+      <input id="url" placeholder="الصق رابط الفيديو هنا (يوتيوب، فيميو، mp4, m3u8, درايف...)">
+      <button id="load">تشغيل</button>
+    </div>
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
